@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yeni tanışma dersi formu · Sunum notları | Hurra Lingo</title>
+<meta name="theme-color" content="#FFF3D1">
+<link rel="icon" type="image/svg+xml" href="img/maskot-mutlu.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Poetsen+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#082D56;--ink-2:#465B76;--muted:#5B6D86;--line:#E1E7EE;--line-2:#C9D3DF;--bg-2:#F4F6F9;--cream:#FFF3D1;
+  --coral:#FC6961;--coral-btn:#D34039;--coral-50:#FFF0EE;--coral-ink:#C2342B;--cyan:#00AED0;--cyan-50:#E7F6FA;--cyan-ink:#00718A;
+  --green-50:#EEF6E2;--green-ink:#4B6E12;--sun:#FFC94A;--sun-50:#FFF8E1;--orange-50:#FFF3E2;--orange-ink:#9A5200;
+  --shadow-m:0 2px 4px rgb(8 45 86/.05),0 14px 30px -14px rgb(8 45 86/.30);
+}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(100% - 40px,1080px);margin:0 auto}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--ink-2);max-width:720px}
+
+.hdr{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hdr img{height:30px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;background:var(--coral-btn);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 1px 2px rgb(8 45 86/.08),0 8px 18px -8px rgb(229 76 68/.85);transition:background-color .14s ease}
+.btn:hover{background:#BF352F}
+.btn.sm{height:42px;padding:0 18px;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line-2)}
+.btn.ghost:hover{background:var(--bg-2)}
+
+.hero{background:var(--cream);padding:clamp(40px,7vw,80px) 0 clamp(40px,6vw,70px)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:15px;color:var(--ink-2);margin-bottom:16px}
+.stamp{font-family:'Poetsen One',sans-serif;background:var(--coral);color:var(--ink);border-radius:999px;transform:rotate(-6deg);display:inline-block;font-size:15px;padding:6px 12px 5px;font-weight:400}
+.hero h1{font-size:clamp(38px,5.6vw,66px);letter-spacing:-.03em;max-width:760px;margin-bottom:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.qr{background:#fff;border-radius:24px;padding:18px 18px 14px;text-align:center;box-shadow:var(--shadow-m);width:200px}
+.qr img{width:164px;height:164px;display:block}
+.qr span{display:block;font-size:14px;font-weight:700;color:var(--ink-2);margin-top:10px;line-height:1.3}
+
+section{padding:clamp(48px,7vw,80px) 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg-2)}
+.sec-h{margin-bottom:28px}
+
+/* önce / sonra */
+.ba{display:grid;grid-template-columns:auto auto 1fr;gap:28px;align-items:start}
+.phone{width:240px;border-radius:30px;overflow:hidden;border:7px solid var(--ink);box-shadow:var(--shadow-m);background:#fff}
+.phone img{display:block;width:100%;height:auto}
+.ba figure{margin:0}
+.ba figcaption{font-weight:700;font-size:15px;margin-top:10px;text-align:center}
+.ba figcaption.old{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-m)}
+th,td{text-align:left;padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+td:first-child{font-weight:700;width:24%}
+td.old{color:var(--muted)}
+td.new{color:var(--ink)}
+
+/* akış */
+.tabs{display:inline-flex;background:#fff;border-radius:999px;padding:5px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:22px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--ink-2);padding:9px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.flow.m{grid-template-columns:repeat(5,1fr);gap:16px}
+.flow figure{margin:0;background:#fff;border-radius:20px;padding:10px 10px 14px;box-shadow:var(--shadow-m)}
+.flow img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.flow figcaption{padding:12px 6px 0;font-size:15px;color:var(--ink-2);line-height:1.45}
+.flow figcaption b{display:flex;align-items:center;gap:8px;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-size:18px;margin-bottom:3px}
+.num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;align-items:center;justify-content:center;font-family:'Figtree';flex:0 0 auto}
+.flow.m figcaption{font-size:13.5px}
+.flow.m figcaption b{font-size:15.5px}
+.flow.m figure:last-child{grid-column:auto}
+.flow figure.wide{grid-column:1 / -1;max-width:calc(50% - 11px)}
+[hidden]{display:none!important}
+
+/* senaryolar */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{display:block;background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 22px;text-decoration:none;box-shadow:0 4px 0 var(--line);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+.card:hover{border-color:var(--ink);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.card h3{display:flex;justify-content:space-between;gap:12px}
+.card h3:after{content:"→";color:var(--coral-btn)}
+.card p{color:var(--ink-2);font-size:15.5px;margin:0}
+.card code{font-size:13px;background:var(--bg-2);border-radius:6px;padding:2px 6px;color:var(--ink-2)}
+
+/* listeler */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+.why li{background:#fff;border-radius:20px;padding:20px 20px 18px;box-shadow:var(--shadow-m);font-size:15.5px;color:var(--ink-2)}
+.why li b{display:block;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-size:18px;margin-bottom:4px}
+.needs{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.needs li{counter-increment:n;position:relative;background:#fff;border-radius:18px;padding:16px 20px 16px 64px;box-shadow:var(--shadow-m);font-size:16px;color:var(--ink-2)}
+.needs li:before{content:counter(n);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;background:var(--coral);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center}
+.needs li b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opt{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow-m);font-size:15.5px;color:var(--ink-2)}
+.opt h3{color:var(--ink)}
+.opt .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px;background:var(--bg-2);color:var(--ink-2)}
+.opt .tag.rec{background:var(--green-50);color:var(--green-ink)}
+.opt ul{margin:8px 0 0;padding-left:20px}
+.opt li{margin-bottom:5px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pm div{border-radius:14px;padding:10px 12px;font-size:14.5px}
+.pm .plus{background:var(--green-50)}
+.pm .minus{background:var(--coral-50)}
+.pm b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.note{margin-top:18px;font-size:15.5px;color:var(--ink-2);background:var(--sun-50);border-radius:16px;padding:14px 18px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--cyan-ink)}
+
+.foot{padding:34px 0 50px;font-size:14px;color:var(--muted);text-align:center}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .qr{display:none}
+  .ba{grid-template-columns:1fr 1fr}
+  .ba .tbl{grid-column:1 / -1}
+  .phone{width:100%}
+  .flow,.cards,.opts,.why{grid-template-columns:1fr}
+  .flow.m{grid-template-columns:repeat(2,1fr)}
+  .flow figure.wide{max-width:none}
+  td:first-child{width:auto}
+  th,td{padding:10px 10px;font-size:14px}
+  table.ev{table-layout:fixed}
+  table.ev td{overflow-wrap:anywhere}
+  table.ev th:nth-child(1){width:36%}
+  table.ev th:nth-child(3){width:30%}
+  .mono{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <img src="img/logo.png" alt="Hurra Lingo" width="178" height="30">
+  <a class="btn sm" href="index.html">Formu deneyin →</a>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><span class="stamp">Yeni!</span>Tasarım önerisi · Aralık 2026</div>
+      <h1>Ücretsiz tanışma dersi formu, baştan tasarlandı</h1>
+      <p class="lead">Bugünkü form (hurralingo.app/trial-request) yeni sitenin diliyle yeniden ele alındı. Amaç: reklamlardan ve siteden gelen ziyaretçilerin formu sonuna kadar doldurması. Soru başına bir ekran, toplam üç kısa soru ve iletişim bilgileri, yaklaşık bir dakika.</p>
+      <div class="cta">
+        <a class="btn" href="index.html">Formu deneyin →</a>
+        <a class="btn ghost" href="#akis">Ekranlara göz atın</a>
+      </div>
+    </div>
+    <div class="qr"><img src="img/qr.svg" alt="Formun bağlantısına giden QR kod" width="164" height="164"><span>Telefonunuzla okutup deneyin</span></div>
+  </div>
+</div>
+
+<!-- Önce / sonra -->
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Bugünkü form ve yenisi</h2>
+      <p class="lead">Telefonda açılan ilk ekran: solda bugünkü form, sağda yeni form.</p>
+    </div>
+    <div class="ba">
+      <figure><div class="phone"><img src="img/eski-form-mobil.jpg" alt="Bugünkü formun telefondaki ilk ekranı" width="560" height="1212" loading="lazy"></div><figcaption class="old">Bugün</figcaption></figure>
+      <figure><div class="phone"><img src="img/adimlar/m1.jpg" alt="Yeni formun telefondaki ilk ekranı" width="560" height="1212" loading="lazy"></div><figcaption>Yeni</figcaption></figure>
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>Bugün</th><th>Yeni</th></tr></thead>
+          <tbody>
+            <tr><td>Yapı</td><td class="old">Tek uzun sayfa, 9 alan</td><td class="new">Ekran başına tek soru: 3 kısa soru, ardından iletişim</td></tr>
+            <tr><td>Zorunlu bilgi</td><td class="old">6 alan: öğrenci adı ve soyadı, veli adı, e-posta, telefon, toplama sorusu</td><td class="new">Veli adı soyadı ve telefon, bir de aydınlatma metni onayı</td></tr>
+            <tr><td>Yaş</td><td class="old">50'yi aşkın seçenekli doğum yılı listesi</td><td class="new">Dört büyük kutu, tek dokunuş</td></tr>
+            <tr><td>Telefon</td><td class="old">Kutuda hazır "90"; yurt dışındaki veli kodu kendisi düzeltir</td><td class="new">Ülke kodu, kişinin bulunduğu ülkeye göre kendiliğinden gelir</td></tr>
+            <tr><td>Spam koruması</td><td class="old">Toplama sorusu</td><td class="new">Görünmeyen koruma, kişiye soru sorulmaz</td></tr>
+            <tr><td>"Bizi nereden duydunuz?"</td><td class="old">Formun içinde</td><td class="new">Başvuru alındıktan sonra, teşekkür ekranında</td></tr>
+            <tr><td>Görünüm</td><td class="old">Eski sitenin tasarımı</td><td class="new">Yeni sitenin renkleri, yazı tipleri ve maskotu</td></tr>
+            <tr><td>Ölçüm</td><td class="old">Kişinin formun neresinde vazgeçtiği görülemiyor</td><td class="new">Her ekran ve her başvuru ayrı ölçülür</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Akış -->
+<section class="alt" id="akis">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Akış: 3 soru, iletişim, teşekkür</h2>
+      <p class="lead">Aynı sayfa masaüstünde ortada tek sütun, telefonda tam ekran açılır. Seçimli sorularda "Devam" butonu yok, dokununca kendiliğinden ilerler.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Görünüm">
+      <button type="button" role="tab" aria-selected="true" aria-controls="flow-d" id="t-d">Masaüstü</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="flow-m" id="t-m">Telefon</button>
+    </div>
+    <div class="flow" id="flow-d" role="tabpanel" aria-labelledby="t-d">
+      <figure><img src="img/adimlar/d1.jpg" alt="1. ekran: Ücretsiz tanışma dersi kimin için?" width="1280" height="800" loading="lazy"><figcaption><b><span class="num">1</span>Kimin için ve yaş</b>Ana sayfadaki kartla aynı dört kutu. Ana sayfada yaşı seçip gelen kişi bu ekranı görmez.</figcaption></figure>
+      <figure><img src="img/adimlar/d2.jpg" alt="2. ekran: Hangi dili öğrenmek istiyor?" width="1280" height="800" loading="lazy"><figcaption><b><span class="num">2</span>Dil</b>Sitedeki yedi dil, aynı renkli noktalarla. Belirli bir dilin sayfasından gelen kişi bu ekranı görmez.</figcaption></figure>
+      <figure><img src="img/adimlar/d3.jpg" alt="3. ekran: Çocuğunuzun adı ne?" width="1280" height="800" loading="lazy"><figcaption><b><span class="num">3</span>Çocuğun adı</b>Teşekkür ekranında çocuğun adıyla seslenilir. Yetişkin başvurusunda bu ekran yok.</figcaption></figure>
+      <figure><img src="img/adimlar/d4.jpg" alt="4. ekran: Son adım, iletişim bilgileri" width="1280" height="800" loading="lazy"><figcaption><b><span class="num">4</span>İletişim</b>Zorunlu olan yalnız ad soyad ve telefon. Gönder butonunun hemen altında Bett ödülü ve öğretmenler.</figcaption></figure>
+      <figure class="wide"><img src="img/adimlar/d5.jpg" alt="5. ekran: Teşekkürler, başvurunuz alındı" width="1280" height="800" loading="lazy"><figcaption><b><span class="num">5</span>Teşekkür</b>Başvuru bu ekrandan önce kaydedilir. WhatsApp'tan hemen yazma imkânı ve isteğe bağlı "Bizi nereden duydunuz?" sorusu.</figcaption></figure>
+    </div>
+    <div class="flow m" id="flow-m" role="tabpanel" aria-labelledby="t-m" hidden>
+      <figure><img src="img/adimlar/m1.jpg" alt="Telefonda 1. ekran" width="560" height="1212" loading="lazy"><figcaption><b><span class="num">1</span>Kimin için</b></figcaption></figure>
+      <figure><img src="img/adimlar/m2.jpg" alt="Telefonda 2. ekran" width="560" height="1212" loading="lazy"><figcaption><b><span class="num">2</span>Dil</b></figcaption></figure>
+      <figure><img src="img/adimlar/m3.jpg" alt="Telefonda 3. ekran" width="560" height="1212" loading="lazy"><figcaption><b><span class="num">3</span>Çocuğun adı</b></figcaption></figure>
+      <figure><img src="img/adimlar/m4.jpg" alt="Telefonda 4. ekran" width="560" height="1212" loading="lazy"><figcaption><b><span class="num">4</span>İletişim</b></figcaption></figure>
+      <figure><img src="img/adimlar/m5.jpg" alt="Telefonda 5. ekran" width="560" height="1212" loading="lazy"><figcaption><b><span class="num">5</span>Teşekkür</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Deneyin -->
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Farklı ziyaretçilerin gözünden deneyin</h2>
+      <p class="lead">Form, kişinin nereden geldiğine göre gereksiz soruları atlar. Her bağlantı formu başka bir başlangıç noktasıyla açar.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="index.html"><h3>Reklamdan gelen veli</h3><p>Form ilk sorudan başlar: kimin için ve yaş.</p></a>
+      <a class="card" href="index.html?yas=7-12&amp;dil=en"><h3>Ana sayfada "7–12 yaş" ve "İngilizce" seçen veli</h3><p>Yaş ve dil soruları atlanır, form iki ekrana iner: çocuğun adı ve iletişim.</p></a>
+      <a class="card" href="index.html?dil=de"><h3>Almanca sayfasından gelen ziyaretçi</h3><p>Dil sorusu atlanır. "Kendim" seçilirse yetişkin yolu açılır: çocuk adı sorulmaz, sorular "siz" diye sorulur.</p></a>
+      <a class="card" href="index.html?olcum=1"><h3>Ölçüm görünümü</h3><p>Form her ekranda Meta'ya ve Google Analytics'e hangi bilgiyi göndereceğini köşedeki kutuda gösterir.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- Neden -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-h"><h2>Neden böyle tasarlandı?</h2></div>
+    <ul class="why">
+      <li><b>Kolay soruyla başlıyor</b>İlk ekran tek dokunuş. Kişi başladıktan sonra formu bitirmeye daha yatkın olur; Novakid ve 51Talk gibi rakipler de bu adım adım yapıyı kullanıyor.</li>
+      <li><b>Kişisel bilgi en sonda</b>Ad ve telefon, kişi soruları yanıtlayıp dersini kafasında kurduktan sonra isteniyor.</li>
+      <li><b>Aynı soru iki kez sorulmuyor</b>Ana sayfadaki "Ücretsiz Tanışma Dersi" kartında seçilen yaş ve dil forma taşınıyor.</li>
+      <li><b>Dikkat dağılmıyor</b>Formda sitenin menüsü yok; yalnız logo ve WhatsApp. Kişi formdan başka sayfaya kaymıyor.</li>
+      <li><b>Güven en kritik anda</b>Telefon istenen ekranda, gönder butonunun hemen altında Bett ödülü, öğretmenler ve "ücret yok" bilgisi var.</li>
+      <li><b>Yurt dışındaki veli unutulmadı</b>Ülke kodu kendiliğinden geliyor; Almanya'daki veli "+49"u kendisi düzeltmek zorunda kalmıyor.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Sizden -->
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Sizden ihtiyacımız olanlar</h2>
+      <p class="lead">Formu yayına almadan önce netleşmesi gereken beş konu.</p>
+    </div>
+    <ol class="needs">
+      <li><b>Satış ekibinin ihtiyacı:</b> Yeni formda öğrencinin soyadı ve doğum yılı yok, e-posta isteğe bağlı. Danışmanlar aramadan önce bunlardan birine gerçekten ihtiyaç duyuyor mu?</li>
+      <li><b>Arama süresi:</b> Teşekkür ekranında "en kısa sürede arayacak" yazıyor. Net bir süre (örneğin "bugün içinde" ya da "1 iş günü içinde") veliye daha çok güven verir. Danışmanlar başvurulara genellikle ne kadar sürede dönüyor?</li>
+      <li><b>Kayıt sistemi:</b> Formun başvuruları okulun mevcut sistemine nasıl ileteceği. Aşağıda iki seçenek var; yazılımcınızın görüşü belirleyici.</li>
+      <li><b>Adres:</b> Formun yayınlanacağı adres, örneğin hurralingo.com/ucretsiz-tanisma-dersi. Ana sayfadaki kart ve "Ücretsiz Tanışma Dersi" butonları bu adrese bağlanır.</li>
+      <li><b>Diğer diller:</b> Site Türkçe, İngilizce, Almanca, Azerbaycanca ve Fransızca. Bu öneri Türkçe; onaydan sonra diğer dillere uyarlanır.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- Yayın -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Yayına alma: iki seçenek</h2>
+      <p class="lead">Sayfanın görünümü iki seçenekte de aynı. Fark, başvuruların okulun sistemine nasıl ulaştığında.</p>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <span class="tag">Seçenek 1</span>
+        <h3>Sisteme dokunmadan</h3>
+        <p>Yeni sayfa başvuruyu, bugünkü formun gönderdiği adrese aynı alan adlarıyla gönderir. Yalnız sitenin geliştiricisi gerekir.</p>
+        <div class="pm">
+          <div class="plus"><b>Artı</b>Okul tarafında iş yok, hızlı yayına çıkar.</div>
+          <div class="minus"><b>Eksi</b>Sistem e-posta ve soyadını zorunlu tuttuğu için boş bırakılanlara yer tutucu değer yazılır. Toplama sorusu arka planda doldurulur, spam koruması zayıflar. Teşekkür ekranı kaydın oluştuğu doğrulanmadan açılır.</div>
+        </div>
+      </div>
+      <div class="opt">
+        <span class="tag rec">Seçenek 2 · Önerimiz</span>
+        <h3>Sistemde küçük bir değişiklikle</h3>
+        <p>Okulun yazılımcısı mevcut kayıt sisteminde birkaç saatlik bir düzenleme yapar:</p>
+        <ul>
+          <li>e-posta ve öğrenci soyadı isteğe bağlı olur,</li>
+          <li>yaş grubu, dil ve reklam kaynağı (UTM) bilgileri kaydedilir,</li>
+          <li>toplama sorusunun yerine görünmeyen spam koruması gelir (örneğin Cloudflare Turnstile),</li>
+          <li>kayıt oluşunca sayfaya "alındı" cevabı döner; teşekkür ekranı ancak o zaman açılır.</li>
+        </ul>
+        <div class="pm">
+          <div class="plus"><b>Artı</b>Temiz kayıtlar; satış ekibi her başvurunun hangi reklamdan geldiğini görür.</div>
+          <div class="minus"><b>Eksi</b>Yazılımcının birkaç saatini ister.</div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Seçenek 1 ile yayına çıkıp, düzenleme hazır olunca Seçenek 2'ye geçmek de mümkün; sayfada yalnız gönderim kısmı değişir.</p>
+  </div>
+</section>
+
+<!-- Ölçüm -->
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Ölçüm</h2>
+      <p class="lead">Form, kişinin hangi ekranda vazgeçtiğini ve hangi reklamdan gelip başvurduğunu görebilmemiz için aşağıdaki olayları gönderir. Olaylar sitedeki çerez izni ayarlarına uyar.</p>
+    </div>
+    <table class="ev">
+      <thead><tr><th>Olay</th><th>Ne zaman</th><th>Meta / Google Analytics</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">form_start</td><td>İlk soru yanıtlandığında</td><td>Özel olay / form_start</td></tr>
+        <tr><td class="mono">step_view · step_complete</td><td>Her ekran görüldüğünde ve yanıtlandığında</td><td>Özel olay / aynı adla</td></tr>
+        <tr><td class="mono">form_error</td><td>İletişim ekranında bir alan hatalı kaldığında</td><td>Yalnız Google Analytics</td></tr>
+        <tr><td class="mono">lead</td><td>Başvuru kaydedildiğinde (yaş grubu, dil, reklam kaynağı ile)</td><td>Lead / generate_lead</td></tr>
+        <tr><td class="mono">referral_source</td><td>"Bizi nereden duydunuz?" yanıtlandığında</td><td>Özel olay / aynı adla</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Ad, telefon ve e-posta hiçbir ölçüm aracına gönderilmez. Başvuru olayının tarayıcı engellerinden etkilenmemesi için sunucudan da (Meta Conversions API) gönderilmesini öneriyoruz. Bugünkü form sayfasındaki Meta pikseli, reklam hesabında kullanılan veri kaynaklarından farklı görünüyor; yeni sayfada hangi pikselin kullanılacağı netleştirilmeli.</p>
+  </div>
+</section>
+
+<div class="foot wrap">Hurra Lingo için İnfomedya tarafından hazırlandı · Bu sayfa ve form bir tasarım önerisidir, gerçek başvuru almaz.</div>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('[role=tab]');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(o){
+        var on = o === t;
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
