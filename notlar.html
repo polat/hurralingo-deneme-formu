@@ -28,7 +28,8 @@ h3{font-size:21px;margin-bottom:6px}
 p{margin:0 0 12px}
 .lead{font-size:19px;color:var(--ink-2);max-width:720px}
 
-.hdr{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hdr{height:72px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hdr-in{height:100%;display:flex;align-items:center;justify-content:space-between}
 .hdr img{height:30px;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;background:var(--coral-btn);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 1px 2px rgb(8 45 86/.08),0 8px 18px -8px rgb(229 76 68/.85);transition:background-color .14s ease}
 .btn:hover{background:#BF352F}
@@ -138,8 +139,10 @@ td.new{color:var(--ink)}
 <body>
 
 <header class="hdr">
-  <img src="img/logo.png" alt="Hurra Lingo" width="178" height="30">
-  <a class="btn sm" href="index.html">Formu deneyin →</a>
+  <div class="wrap hdr-in">
+    <img src="img/logo.png" alt="Hurra Lingo" width="178" height="30">
+    <a class="btn sm" href="index.html">Formu deneyin →</a>
+  </div>
 </header>
 
 <div class="hero">

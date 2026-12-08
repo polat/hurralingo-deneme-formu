@@ -33,7 +33,8 @@ a{color:inherit}
 .demo a{color:#fff;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 
 /* üst bilgi */
-.hdr{height:72px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad-x);background:#fff;border-bottom:1px solid var(--line)}
+.hdr{height:72px;flex:0 0 auto;background:#fff;border-bottom:1px solid var(--line)}
+.hdr-in{height:100%;max-width:1000px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
 .hdr .logo img{display:block;height:30px;width:auto}
 .help{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--ink-2);text-decoration:none}
 .help .pill{display:inline-flex;align-items:center;gap:8px;color:var(--ink);background:var(--bg-2);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14.5px;transition:background-color var(--dur-fast) ease}
@@ -154,6 +155,7 @@ main{flex:1 0 auto;width:100%;max-width:1000px;margin:0 auto;padding:18px 20px 4
 
 @media (max-width:720px){
   .hdr{height:60px}
+  .hdr-in{padding:0 16px}
   .hdr .logo img{height:24px}
   .help .q-t{display:none}
   .help .pill{padding:8px 13px;font-size:14px}
@@ -191,8 +193,10 @@ main{flex:1 0 auto;width:100%;max-width:1000px;margin:0 auto;padding:18px 20px 4
 <div class="demo">Tasarım önerisi: bu form gerçek başvuru almaz. <a href="notlar.html">Sunum notları →</a></div>
 
 <header class="hdr">
-  <a class="logo" href="https://www.hurralingo.com/"><img src="img/logo.png" alt="Hurra Lingo" width="178" height="30"></a>
-  <a class="help" href="https://wa.me/905395167070" target="_blank" rel="noopener"><span class="q-t">Sorunuz mu var?</span><span class="pill"><i aria-hidden="true"></i>WhatsApp'tan yazın</span></a>
+  <div class="hdr-in">
+    <a class="logo" href="https://www.hurralingo.com/"><img src="img/logo.png" alt="Hurra Lingo" width="178" height="30"></a>
+    <a class="help" href="https://wa.me/905395167070" target="_blank" rel="noopener"><span class="q-t">Sorunuz mu var?</span><span class="pill"><i aria-hidden="true"></i>WhatsApp'tan yazın</span></a>
+  </div>
 </header>
 <div class="pbar" role="progressbar" aria-label="Form ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 
